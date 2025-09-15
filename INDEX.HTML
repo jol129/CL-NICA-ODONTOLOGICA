@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Odontológica - Agendamento</title>
+<style>
+    /* ======= ESTILO GERAL ======= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+        background: #f6f7fb;
+        color: #333;
+    }
+
+    header {
+        background: #0d6efd;
+        color: #fff;
+        padding: 30px 20px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    header p {
+        font-size: 1.1rem;
+    }
+
+    /* ======= CONTAINER DO FORM ======= */
+    .container {
+        max-width: 500px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #0d6efd;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 5px #0d6efd66;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #0d6efd;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background: #0b5ed7;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #f1f1f1;
+        margin-top: 40px;
+        color: #777;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Clínica Odonto Sorriso</h1>
+    <p>Agende sua consulta com rapidez e segurança</p>
+</header>
+
+<div class="container">
+    <h2>Agendamento Online</h2>
+    <form id="agendamentoForm">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" placeholder="Seu nome" required>
+
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" placeholder="(DDD) 99999-9999" required>
+
+        <label for="servico">Serviço Desejado</label>
+        <select id="servico" required>
+            <option value="">Selecione</option>
+            <option>Consulta Geral</option>
+            <option>Limpeza</option>
+            <option>Clareamento</option>
+            <option>Implante</option>
+            <option>Ortodontia</option>
+        </select>
+
+        <label for="data">Data da Consulta</label>
+        <input type="date" id="data" required>
+
+        <label for="mensagem">Observações</label>
+        <textarea id="mensagem" rows="3" placeholder="Informações adicionais (opcional)"></textarea>
+
+        <button type="submit">Agendar via WhatsApp</button>
+    </form>
+</div>
+
+<footer>
+    &copy; 2025 Clínica Odonto Sorriso - Todos os direitos reservados
+</footer>
+
+<script>
+document.getElementById("agendamentoForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // ====== PEGAR DADOS DO FORMULÁRIO ======
+    const nome = document.getElementById("nome").value;
+    const telefone = document.getElementById("telefone").value;
+    const servico = document.getElementById("servico").value;
+    const data = document.getElementById("data").value;
+    const mensagem = document.getElementById("mensagem").value;
+
+    // ====== MONTA A MENSAGEM PARA O WHATSAPP ======
+    const texto = `Olá, gostaria de agendar uma consulta:%0A` +
+                  `*Nome:* ${nome}%0A` +
+                  `*Telefone:* ${telefone}%0A` +
+                  `*Serviço:* ${servico}%0A` +
+                  `*Data:* ${data}%0A` +
+                  `*Observações:* ${mensagem}`;
+
+    // ====== NÚMERO DO WHATSAPP (COM DDI e DDD) ======
+    const numeroWhatsApp = "5575983347724"; // <<<< TROQUE AQUI
+
+    // ====== ABRE O WHATSAPP ======
+    window.open(`https://wa.me/${numeroWhatsApp}?text=${texto}`, "_blank");
+});
+</script>
+
+</body>
+</html>
